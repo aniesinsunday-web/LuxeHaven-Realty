@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine: #13231D;
+  --color-pine-deep: #0E1A17;
+  --color-pine-footer: #111D18;
+  --color-bone: #F5F4F0;
+  --color-hairline: #E5E3DC;
+  --color-champagne: #C7A977;
+  --color-ink: #141917;
+  --color-ink-muted: #646B66;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F4F0;
+    color: #141917;
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
