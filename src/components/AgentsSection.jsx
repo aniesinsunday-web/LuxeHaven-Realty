@@ -3,14 +3,14 @@ import { AGENTS, PROPERTIES, buildWhatsAppUrl } from '../data/properties'
 
 export default function AgentsSection({ onFilterByAgent }) {
   return (
-    <section id="agents" className="bg-[#F5F4F0] py-16 sm:py-20">
+    <section id="agents" className="bg-[#F5F4F0] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3.5 sm:gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.24em] text-[#646B66] uppercase">
+            <p className="text-[10.5px] font-medium tracking-[0.22em] text-[#646B66] uppercase sm:text-[11px] sm:tracking-[0.24em]">
               OUR PORT HARCOURT TEAM
             </p>
-            <h2 className="mt-2.5 font-serif text-3xl font-normal text-[#141917] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-[28px] font-normal text-[#141917] sm:mt-2.5 sm:text-4xl">
               Meet our property advisors
             </h2>
           </div>
@@ -20,7 +20,7 @@ export default function AgentsSection({ onFilterByAgent }) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-3">
           {AGENTS.map((agent) => {
             const listingCount = PROPERTIES.filter(
               (property) => property.agentName === agent.name,
@@ -86,7 +86,7 @@ export default function AgentsSection({ onFilterByAgent }) {
                       href={whatsappHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#13231D] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#0E1A17]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#13231D] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#0E1A17]"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-[#C7A977]" />
                       WhatsApp
@@ -94,7 +94,7 @@ export default function AgentsSection({ onFilterByAgent }) {
                     <button
                       type="button"
                       onClick={() => onFilterByAgent(agent.name)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#DCDAD2] bg-[#F5F4F0]/60 px-3 py-2.5 text-xs font-semibold text-[#141917] hover:border-[#13231D] hover:bg-white"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-[#DCDAD2] bg-[#F5F4F0]/60 px-3 py-2.5 text-xs font-semibold text-[#141917] hover:border-[#13231D] hover:bg-white"
                     >
                       <Building className="h-3.5 w-3.5" />
                       Listings

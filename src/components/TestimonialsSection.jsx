@@ -5,15 +5,15 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="border-t border-[#E5E3DC] bg-white py-16 sm:py-20"
+      className="border-t border-[#E5E3DC] bg-white py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3.5 sm:gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.24em] text-[#646B66] uppercase">
+            <p className="text-[10.5px] font-medium tracking-[0.22em] text-[#646B66] uppercase sm:text-[11px] sm:tracking-[0.24em]">
               CLIENT STORIES
             </p>
-            <h2 className="mt-2.5 font-serif text-3xl font-normal text-[#141917] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-[28px] font-normal text-[#141917] sm:mt-2.5 sm:text-4xl">
               Trusted across Port Harcourt
             </h2>
           </div>
@@ -23,7 +23,7 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.id}

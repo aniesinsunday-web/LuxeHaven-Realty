@@ -38,14 +38,14 @@ export default function HowItWorks({ onBrowse, onOpenInspection, onContact }) {
   }
 
   return (
-    <section id="how-it-works" className="bg-[#0E1A17] py-16 text-white sm:py-20">
+    <section id="how-it-works" className="bg-[#0E1A17] py-12 text-white sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3.5 sm:gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.24em] text-[#C7A977] uppercase">
+            <p className="text-[10.5px] font-medium tracking-[0.22em] text-[#C7A977] uppercase sm:text-[11px] sm:tracking-[0.24em]">
               HOW IT WORKS
             </p>
-            <h2 className="mt-2.5 font-serif text-3xl font-normal text-white sm:text-4xl">
+            <h2 className="mt-2 font-serif text-[28px] font-normal text-white sm:mt-2.5 sm:text-4xl">
               Three steps to your new home
             </h2>
           </div>
@@ -55,13 +55,13 @@ export default function HowItWorks({ onBrowse, onOpenInspection, onContact }) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 divide-y divide-white/12 border-y border-white/12 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="mt-8 grid grid-cols-1 divide-y divide-white/12 border-y border-white/12 sm:mt-10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {STEPS.map((step) => {
             const Icon = step.icon
             return (
               <div
                 key={step.number}
-                className="flex flex-col justify-between py-8 md:px-7 md:first:pl-0 md:last:pr-0"
+                className="flex flex-col justify-between py-6 sm:py-8 md:px-7 md:first:pl-0 md:last:pr-0"
               >
                 <div>
                   <div className="flex items-center justify-between">

@@ -98,24 +98,25 @@ export default function PropertyDetailPage({
   )
 
   return (
-    <div className="min-h-screen bg-[#F5F4F0] pt-[72px] pb-20 animate-fade-in">
+    <div className="min-h-screen bg-[#F5F4F0] pt-[64px] pb-24 sm:pt-[72px] lg:pb-20 animate-fade-in">
       {/* Top Action Strip */}
       <div className="border-b border-[#E5E3DC] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-full border border-[#DCDAD2] bg-white px-4 py-2 text-xs font-semibold text-[#141917] hover:border-[#13231D]"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#DCDAD2] bg-white px-3.5 py-2 text-xs font-semibold text-[#141917] hover:border-[#13231D] sm:px-4"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to All Listings
+            <span>Back</span>
+            <span className="hidden sm:inline">to All Listings</span>
           </button>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDAD2] bg-white px-4 py-2 text-xs font-semibold text-[#141917] hover:border-[#13231D]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#DCDAD2] bg-white px-3.5 py-2 text-xs font-semibold text-[#141917] hover:border-[#13231D] sm:px-4"
             >
               <Share2 className="h-3.5 w-3.5" />
               Share
@@ -123,7 +124,7 @@ export default function PropertyDetailPage({
             <button
               type="button"
               onClick={() => onToggleSave(property)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold sm:px-4 ${
                 isSaved
                   ? 'border-[#13231D] bg-[#13231D] text-white'
                   : 'border-[#DCDAD2] bg-white text-[#141917] hover:border-[#13231D]'
@@ -203,13 +204,13 @@ export default function PropertyDetailPage({
               </div>
 
               {gallery.length > 1 && (
-                <div className="grid grid-cols-4 gap-3 p-4">
+                <div className="grid grid-cols-4 gap-2 p-3 sm:gap-3 sm:p-4">
                   {gallery.map((photo, idx) => (
                     <button
                       key={photo}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      className={`relative aspect-[16/10] overflow-hidden rounded-xl border-2 ${
+                      className={`relative aspect-[16/10] overflow-hidden rounded-lg border-2 sm:rounded-xl ${
                         idx === safeIndex
                           ? 'border-[#13231D]'
                           : 'border-transparent opacity-70 hover:opacity-100'
@@ -344,7 +345,7 @@ export default function PropertyDetailPage({
 
           {/* Right Sidebar */}
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-6">
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6">
               <p className="text-[10.5px] font-semibold tracking-[0.2em] text-[#646B66] uppercase">
                 Listing Advisor
               </p>
@@ -399,7 +400,10 @@ export default function PropertyDetailPage({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-6">
+            <div
+              id="detail-booking"
+              className="scroll-mt-24 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6"
+            >
               <div className="flex items-center gap-2">
                 <Calendar className="h-4.5 w-4.5 text-[#13231D]" />
                 <h3 className="font-serif text-lg font-normal text-[#141917]">
@@ -454,7 +458,7 @@ export default function PropertyDetailPage({
                         setBooking((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="e.g. Chinedu Okafor"
-                      className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-xs focus:border-[#13231D] focus:bg-white focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:min-h-0 sm:text-xs"
                     />
                   </div>
 
@@ -473,11 +477,11 @@ export default function PropertyDetailPage({
                         }))
                       }
                       placeholder="e.g. 0803 123 4567"
-                      className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-xs focus:border-[#13231D] focus:bg-white focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:min-h-0 sm:text-xs"
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-2.5">
                     <div>
                       <label className="mb-1 block text-[11px] font-semibold text-[#646B66]">
                         Preferred Date
@@ -507,7 +511,7 @@ export default function PropertyDetailPage({
                             time: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-2.5 py-2.5 text-xs focus:border-[#13231D] focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:min-h-0 sm:px-2.5 sm:text-xs"
                       >
                         <option>10:00 AM</option>
                         <option>12:00 PM</option>
@@ -519,7 +523,7 @@ export default function PropertyDetailPage({
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#13231D] px-4 py-3 text-xs font-semibold text-white hover:bg-[#0E1A17]"
+                    className="min-h-[44px] w-full rounded-full bg-[#13231D] px-4 py-3 text-xs font-semibold text-white hover:bg-[#0E1A17]"
                   >
                     {isRented
                       ? 'Notify Me of Similar Flats'
@@ -574,6 +578,39 @@ export default function PropertyDetailPage({
             </div>
           </div>
         )}
+      </div>
+
+      {/* Sticky Mobile Bottom Action Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E3DC] bg-white/95 px-4 py-3 shadow-[0_-10px_28px_-14px_rgba(14,26,23,0.22)] backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="block text-[10px] font-semibold tracking-wider text-[#646B66] uppercase">
+              {property.type === 'Shortlet' ? 'Shortlet' : `For ${property.type}`}
+            </span>
+            <span className="block truncate text-sm font-bold text-[#13231D]">
+              {property.priceDisplay}
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#DCDAD2] bg-[#F5F4F0] px-4 text-xs font-semibold text-[#13231D]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="#detail-booking"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#13231D] px-4 text-xs font-semibold text-white"
+            >
+              <Calendar className="h-3.5 w-3.5 text-[#C7A977]" />
+              <span>Inspect</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Fullscreen Lightbox */}

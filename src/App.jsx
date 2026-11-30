@@ -298,6 +298,7 @@ export default function App() {
       <ContactFooter
         selectedService={contactService}
         onSelectedServiceChange={setContactService}
+        isDetailView={Boolean(selectedProperty)}
         onOpenInspection={(property) =>
           setInspectionModal({ open: true, property })
         }

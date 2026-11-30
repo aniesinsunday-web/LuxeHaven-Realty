@@ -61,7 +61,7 @@ const VALUE_PILLARS = [
   },
   {
     title: 'Free Inspection',
-    subtitle: '₦0 viewing fee before payment',
+    subtitle: '₦0 viewing fee always',
     icon: CalendarHeart,
   },
   {
@@ -101,8 +101,8 @@ export default function Hero({
 
   return (
     <section id="top" className="relative">
-      {/* Full-bleed Dark Twilight Architectural Hero matching Nexora */}
-      <div className="relative overflow-hidden bg-[#0E1A17] pt-24 pb-10 text-white lg:pt-28 lg:pb-12">
+      {/* Full-bleed Dark Twilight Architectural Hero */}
+      <div className="relative overflow-hidden bg-[#0E1A17] pt-20 pb-8 text-white sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12">
         {/* Background Modern Illuminated House */}
         <div className="absolute inset-0">
           <img
@@ -111,18 +111,20 @@ export default function Hero({
             alt={`Modern luxury home in ${currentSlide.caption}`}
             className="h-full w-full object-cover object-center transition-opacity duration-500 animate-fade-in"
           />
-          {/* Deep obsidian-pine left-to-right editorial gradient */}
+          {/* Mobile scrim for crisp legibility on small screens */}
+          <div className="absolute inset-0 bg-[#0D1916]/65 lg:hidden" />
+          {/* Desktop obsidian-pine left-to-right editorial gradient */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 hidden lg:block"
             style={{
               background:
                 'linear-gradient(95deg, #0D1916 0%, rgba(13,25,22,0.94) 34%, rgba(13,25,22,0.72) 52%, rgba(13,25,22,0.22) 76%, rgba(13,25,22,0.45) 100%)',
             }}
           />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0D1916] via-[#0D1916]/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0D1916] via-[#0D1916]/70 to-transparent" />
         </div>
 
-        {/* Handwritten script flourish on right house facade like Nexora "A Brighter You" */}
+        {/* Handwritten script flourish on right house facade (desktop only) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[34%] right-[7%] hidden -rotate-6 text-center select-none lg:block"
@@ -147,23 +149,20 @@ export default function Hero({
           </svg>
         </div>
 
-        {/* Main Hero Content Container */}
+        {/* Main Hero Content */}
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl py-8 lg:py-12 animate-fade-in-up">
-            {/* Wide-tracked uppercase eyebrow */}
-            <p className="text-[11px] font-medium tracking-[0.26em] text-[#C7A977] uppercase">
+          <div className="max-w-xl py-5 sm:py-8 lg:py-12 animate-fade-in-up">
+            <p className="text-[10px] font-medium tracking-[0.22em] text-[#C7A977] uppercase sm:text-[11px] sm:tracking-[0.26em]">
               MORE THAN SPACES • {COMPANY.rcNumber}
             </p>
 
-            {/* Tall Refined Editorial Serif Headline */}
-            <h1 className="mt-4 font-serif text-4xl leading-[1.06] font-normal tracking-tight text-white sm:text-5xl lg:text-[62px]">
+            <h1 className="mt-3.5 font-serif text-[34px] leading-[1.08] font-normal tracking-tight text-white sm:mt-4 sm:text-5xl lg:text-[62px]">
               Find a Home You Love in Port Harcourt
             </h1>
 
-            {/* Signature curved champagne underline swoop */}
             <svg
               viewBox="0 0 180 14"
-              className="mt-2 h-3.5 w-36 text-[#C7A977]"
+              className="mt-2 h-3 w-32 text-[#C7A977] sm:h-3.5 sm:w-36"
               fill="none"
               aria-hidden="true"
             >
@@ -175,18 +174,18 @@ export default function Hero({
               />
             </svg>
 
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#C2CBC5]">
+            <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-[#D0D8D3] sm:mt-5 sm:text-sm">
               Thoughtfully verified rentals, luxury duplexes, executive
               shortlets, and titled land across Port Harcourt — with zero agent
               wahala.
             </p>
 
-            {/* Nexora-style Circular White Arrow CTA */}
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+            {/* Primary CTA Row */}
+            <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8 sm:gap-6">
               <button
                 type="button"
                 onClick={onSearchSubmit}
-                className="group inline-flex items-center gap-3.5 text-sm font-medium text-white hover:text-[#C7A977]"
+                className="group inline-flex items-center gap-3 text-sm font-medium text-white hover:text-[#C7A977]"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#13231D] shadow-md transition group-hover:scale-105 group-hover:bg-[#C7A977]">
                   <ArrowRight className="h-4.5 w-4.5" />
@@ -197,47 +196,44 @@ export default function Hero({
               <button
                 type="button"
                 onClick={() => onOpenInspection(null)}
-                className="text-xs font-medium tracking-wider text-[#C6CFC9] underline decoration-[#C7A977]/60 underline-offset-4 hover:text-white"
+                className="py-2 text-xs font-medium tracking-wider text-[#D0D8D3] underline decoration-[#C7A977]/70 underline-offset-4 hover:text-white"
               >
                 Book Free Inspection
               </button>
             </div>
 
-            {/* Overlapping Client Avatars + Trusted By Counter */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-              <div className="flex items-center gap-3.5">
-                <div className="flex -space-x-2.5">
-                  {TRUST_AVATARS.map((person) => (
-                    <img
-                      key={person.name}
-                      src={person.photo}
-                      alt={person.name}
-                      className="h-9 w-9 rounded-full border-2 border-[#0E1A17] object-cover object-top"
-                    />
-                  ))}
-                </div>
-                <div className="text-xs leading-snug">
-                  <span className="block text-[#9AA69F]">Trusted by</span>
-                  <span className="font-semibold text-white">
-                    500+ Port Harcourt Families
-                  </span>
-                </div>
+            {/* Overlapping Client Avatars + Trusted By */}
+            <div className="mt-7 flex items-center gap-3.5 sm:mt-10">
+              <div className="flex -space-x-2.5">
+                {TRUST_AVATARS.map((person) => (
+                  <img
+                    key={person.name}
+                    src={person.photo}
+                    alt={person.name}
+                    className="h-8 w-8 rounded-full border-2 border-[#0E1A17] object-cover object-top sm:h-9 sm:w-9"
+                  />
+                ))}
+              </div>
+              <div className="text-xs leading-snug">
+                <span className="block text-[#A9B5AE]">Trusted by</span>
+                <span className="font-semibold text-white">
+                  500+ Port Harcourt Families
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Row: Integrated Glass Search Bar + Interactive Slide Counter */}
-          <div className="mt-4 flex flex-col gap-5 border-t border-white/12 pt-6 lg:flex-row lg:items-center lg:justify-between">
-            {/* Compact Translucent Architectural Search Bar (Location, Type, Price, Beds) */}
+          {/* Bottom Row: Mobile-Friendly 2x2 Glass Search Bar + Interactive Slide Counter */}
+          <div className="mt-2 flex flex-col gap-4 border-t border-white/12 pt-5 sm:mt-4 sm:gap-5 sm:pt-6 lg:flex-row lg:items-center lg:justify-between">
             <form
               onSubmit={handleSubmit}
-              className="flex-1 rounded-2xl border border-white/15 bg-[#0E1A17]/75 p-2.5 backdrop-blur-md lg:max-w-4xl lg:rounded-full lg:px-3 lg:py-2"
+              className="w-full flex-1 rounded-2xl border border-white/15 bg-[#0E1A17]/82 p-3 backdrop-blur-md lg:max-w-4xl lg:rounded-full lg:px-3 lg:py-2"
             >
-              <div className="grid grid-cols-1 items-center gap-2.5 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.95fr_1.1fr_0.85fr_auto] lg:gap-0">
-                <label className="flex items-center gap-2.5 px-3 py-1 lg:border-r lg:border-white/12">
+              <div className="grid grid-cols-2 items-center gap-2 lg:grid-cols-[1.15fr_0.95fr_1.1fr_0.85fr_auto] lg:gap-0">
+                <label className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 lg:min-h-0 lg:rounded-none lg:border-0 lg:border-r lg:border-white/12 lg:bg-transparent lg:py-1">
                   <MapPin className="h-4 w-4 shrink-0 text-[#C7A977]" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-medium tracking-wider text-[#9AA69F] uppercase">
+                    <span className="block text-[9.5px] font-medium tracking-wider text-[#A9B5AE] uppercase sm:text-[10px]">
                       Location
                     </span>
                     <select
@@ -246,7 +242,7 @@ export default function Hero({
                       onChange={(e) =>
                         onFilterChange({ location: e.target.value })
                       }
-                      className="w-full cursor-pointer bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
+                      className="w-full cursor-pointer truncate bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
                     >
                       <option value="All">All Port Harcourt</option>
                       {LOCATIONS.map((loc) => (
@@ -258,17 +254,17 @@ export default function Hero({
                   </div>
                 </label>
 
-                <label className="flex items-center gap-2.5 px-3 py-1 lg:border-r lg:border-white/12">
+                <label className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 lg:min-h-0 lg:rounded-none lg:border-0 lg:border-r lg:border-white/12 lg:bg-transparent lg:py-1">
                   <Home className="h-4 w-4 shrink-0 text-[#C7A977]" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-medium tracking-wider text-[#9AA69F] uppercase">
+                    <span className="block text-[9.5px] font-medium tracking-wider text-[#A9B5AE] uppercase sm:text-[10px]">
                       Type
                     </span>
                     <select
                       aria-label="Property Type"
                       value={filters.type}
                       onChange={(e) => onFilterChange({ type: e.target.value })}
-                      className="w-full cursor-pointer bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
+                      className="w-full cursor-pointer truncate bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
                     >
                       <option value="All">Any type</option>
                       <option value="Rent">Rent</option>
@@ -278,10 +274,10 @@ export default function Hero({
                   </div>
                 </label>
 
-                <label className="flex items-center gap-2.5 px-3 py-1 lg:border-r lg:border-white/12">
+                <label className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 lg:min-h-0 lg:rounded-none lg:border-0 lg:border-r lg:border-white/12 lg:bg-transparent lg:py-1">
                   <Tag className="h-4 w-4 shrink-0 text-[#C7A977]" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-medium tracking-wider text-[#9AA69F] uppercase">
+                    <span className="block text-[9.5px] font-medium tracking-wider text-[#A9B5AE] uppercase sm:text-[10px]">
                       Price
                     </span>
                     <select
@@ -290,7 +286,7 @@ export default function Hero({
                       onChange={(e) =>
                         onFilterChange({ priceRange: e.target.value })
                       }
-                      className="w-full cursor-pointer bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
+                      className="w-full cursor-pointer truncate bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
                     >
                       {PRICE_RANGES.map((range) => (
                         <option key={range.value} value={range.value}>
@@ -301,17 +297,17 @@ export default function Hero({
                   </div>
                 </label>
 
-                <label className="flex items-center gap-2.5 px-3 py-1">
+                <label className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 lg:min-h-0 lg:rounded-none lg:border-0 lg:bg-transparent lg:py-1">
                   <BedDouble className="h-4 w-4 shrink-0 text-[#C7A977]" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-medium tracking-wider text-[#9AA69F] uppercase">
+                    <span className="block text-[9.5px] font-medium tracking-wider text-[#A9B5AE] uppercase sm:text-[10px]">
                       Beds
                     </span>
                     <select
                       aria-label="Beds"
                       value={filters.beds}
                       onChange={(e) => onFilterChange({ beds: e.target.value })}
-                      className="w-full cursor-pointer bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
+                      className="w-full cursor-pointer truncate bg-transparent text-xs font-medium text-white focus:outline-none [&>option]:bg-[#13231D] [&>option]:text-white"
                     >
                       {BED_OPTIONS.map((option) => (
                         <option key={option.value} value={option.value}>
@@ -322,10 +318,10 @@ export default function Hero({
                   </div>
                 </label>
 
-                <div className="sm:col-span-2 lg:col-span-1 lg:pl-2">
+                <div className="col-span-2 pt-0.5 lg:col-span-1 lg:pt-0 lg:pl-2">
                   <button
                     type="submit"
-                    className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#13231D] hover:bg-[#C7A977]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#13231D] hover:bg-[#C7A977] lg:h-10"
                   >
                     <Search className="h-3.5 w-3.5" />
                     <span>Search ({totalCount})</span>
@@ -334,7 +330,7 @@ export default function Hero({
               </div>
             </form>
 
-            {/* Nexora Slide Pager 01 02 03 ——— ← → */}
+            {/* Slide Pager */}
             <div className="flex items-center justify-between gap-4 lg:justify-end">
               <div className="flex items-center gap-3 text-xs font-medium">
                 {HERO_SLIDES.map((slide, idx) => (
@@ -342,16 +338,19 @@ export default function Hero({
                     key={slide.id}
                     type="button"
                     onClick={() => setSlideIndex(idx)}
-                    className={
+                    className={`px-1 py-1 ${
                       idx === slideIndex
                         ? 'font-bold text-white'
-                        : 'text-white/40 hover:text-white/75'
-                    }
+                        : 'text-white/45 hover:text-white/80'
+                    }`}
                   >
                     {slide.id}
                   </button>
                 ))}
-                <span className="hidden h-[1px] w-16 bg-white/30 sm:block" />
+                <span className="hidden h-[1px] w-14 bg-white/30 sm:block" />
+                <span className="text-[11px] text-[#A9B5AE] lg:hidden">
+                  {currentSlide.caption}
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -359,7 +358,7 @@ export default function Hero({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous showcase slide"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/80 hover:border-white hover:bg-white/10 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/85 hover:border-white hover:bg-white/10 hover:text-white lg:h-9 lg:w-9"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
@@ -367,7 +366,7 @@ export default function Hero({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next showcase slide"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/80 hover:border-white hover:bg-white/10 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/85 hover:border-white hover:bg-white/10 hover:text-white lg:h-9 lg:w-9"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -377,22 +376,22 @@ export default function Hero({
         </div>
       </div>
 
-      {/* 4-Column White Horizontal Value Strip (Why Choose Us) directly matching Nexora */}
+      {/* Responsive 2x2 -> 4-Column White Horizontal Value Strip (Why Choose Us) */}
       <div id="why-us" className="border-b border-[#E5E3DC] bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#ECEAE4] px-4 sm:grid-cols-2 sm:divide-y-0 sm:px-6 lg:grid-cols-4 lg:divide-x lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-5 sm:px-6 sm:py-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#ECEAE4] lg:px-8 lg:py-0">
           {VALUE_PILLARS.map((item) => {
             const Icon = item.icon
             return (
               <div
                 key={item.title}
-                className="flex items-center gap-3.5 py-6 sm:px-5 lg:first:pl-0 lg:last:pr-0"
+                className="flex items-start gap-2.5 sm:items-center sm:gap-3.5 lg:px-5 lg:py-6 lg:first:pl-0 lg:last:pr-0"
               >
-                <Icon className="h-6 w-6 shrink-0 stroke-[1.5] text-[#13231D]" />
-                <div>
-                  <h2 className="text-xs font-bold text-[#141917]">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.5] text-[#13231D] sm:mt-0 sm:h-6 sm:w-6" />
+                <div className="min-w-0">
+                  <h2 className="text-[12px] leading-snug font-bold text-[#141917] sm:text-xs">
                     {item.title}
                   </h2>
-                  <p className="mt-0.5 text-[11px] text-[#646B66]">
+                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#646B66] sm:text-[11px]">
                     {item.subtitle}
                   </p>
                 </div>

@@ -19,6 +19,7 @@ export default function ContactFooter({
   onNavigateSection,
   onOpenInspection,
   onNotify,
+  isDetailView,
 }) {
   const [form, setForm] = useState({
     name: '',
@@ -54,7 +55,7 @@ export default function ContactFooter({
       {/* Contact Section */}
       <section
         id="contact"
-        className="border-t border-[#E5E3DC] bg-[#F5F4F0] py-16 sm:py-20"
+        className="border-t border-[#E5E3DC] bg-[#F5F4F0] py-12 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -204,7 +205,7 @@ export default function ContactFooter({
                           setForm((prev) => ({ ...prev, name: e.target.value }))
                         }
                         placeholder="e.g. Emeka Obi"
-                        className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                       />
                     </div>
                     <div>
@@ -222,7 +223,7 @@ export default function ContactFooter({
                           }))
                         }
                         placeholder="e.g. +234 803 555 0199"
-                        className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                       />
                     </div>
                   </div>
@@ -242,7 +243,7 @@ export default function ContactFooter({
                           }))
                         }
                         placeholder="you@example.com"
-                        className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                       />
                     </div>
                     <div>
@@ -252,7 +253,7 @@ export default function ContactFooter({
                       <select
                         value={serviceValue}
                         onChange={(e) => onSelectedServiceChange(e.target.value)}
-                        className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm font-medium text-[#141917] focus:border-[#13231D] focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base font-medium text-[#141917] focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                       >
                         <option value="Rentals">Rentals</option>
                         <option value="Sales">Property Sales</option>
@@ -279,7 +280,7 @@ export default function ContactFooter({
                         }))
                       }
                       placeholder="Tell us the location (e.g. GRA Phase 2, Peter Odili Road, Eliozu), budget, and preferred inspection date..."
-                      className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base text-[#141917] placeholder:text-[#8E948F] focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -344,7 +345,11 @@ export default function ContactFooter({
       </section>
 
       {/* Minimalist Dark Pine Footer matching Nexora */}
-      <footer className="bg-[#111D18] text-[#B4BEB8]">
+      <footer
+        className={`bg-[#111D18] text-[#B4BEB8] ${
+          isDetailView ? 'pb-20 lg:pb-0' : 'pb-16 sm:pb-0'
+        }`}
+      >
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-center">
             {/* Left Brand Lockup */}
@@ -440,15 +445,17 @@ export default function ContactFooter({
         </div>
       </footer>
 
-      {/* Floating WhatsApp Quick Action */}
+      {/* Floating WhatsApp Quick Action (hidden on mobile detail view where sticky action bar lives) */}
       <a
         href={directWhatsappUrl}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with LuxeHaven Homes on WhatsApp"
-        className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#13231D] px-4 py-3 text-xs font-semibold text-white shadow-xl transition hover:scale-105 hover:bg-[#0E1A17]"
+        className={`fixed right-4 bottom-4 z-40 items-center justify-center gap-2 rounded-full border border-white/20 bg-[#13231D] p-3.5 text-xs font-semibold text-white shadow-xl transition hover:scale-105 hover:bg-[#0E1A17] sm:right-5 sm:bottom-5 sm:px-4 sm:py-3 ${
+          isDetailView ? 'hidden lg:inline-flex' : 'inline-flex'
+        }`}
       >
-        <MessageCircle className="h-4 w-4 text-[#C7A977]" />
+        <MessageCircle className="h-5 w-5 text-[#C7A977] sm:h-4 sm:w-4" />
         <span className="hidden sm:inline">WhatsApp Us</span>
       </a>
     </>

@@ -41,11 +41,11 @@ export default function InspectionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A1310]/75 p-4 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A1310]/75 p-3 backdrop-blur-sm animate-fade-in sm:p-4"
       onClick={handleClose}
     >
       <div
-        className="relative w-full max-w-lg rounded-2xl border border-[#E5E3DC] bg-white p-6 shadow-2xl sm:p-7 animate-scale-in"
+        className="relative max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E5E3DC] bg-white p-5 shadow-2xl sm:p-7 animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -119,7 +119,7 @@ export default function InspectionModal({
                       propertyTitle: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm font-medium text-[#141917] focus:border-[#13231D] focus:bg-white focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base font-medium text-[#141917] focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                 >
                   {PROPERTIES.filter((p) => p.status === 'Available').map(
                     (property) => (
@@ -144,7 +144,7 @@ export default function InspectionModal({
                       setForm((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="e.g. Amaka Nwosu"
-                    className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm focus:border-[#13231D] focus:bg-white focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                   />
                 </div>
                 <div>
@@ -159,7 +159,7 @@ export default function InspectionModal({
                       setForm((prev) => ({ ...prev, phone: e.target.value }))
                     }
                     placeholder="e.g. +234 803 000 0000"
-                    className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm focus:border-[#13231D] focus:bg-white focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -176,7 +176,7 @@ export default function InspectionModal({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, date: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm focus:border-[#13231D] focus:bg-white focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                   />
                 </div>
                 <div>
@@ -188,7 +188,7 @@ export default function InspectionModal({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, time: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-sm focus:border-[#13231D] focus:bg-white focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E5E3DC] bg-[#F5F4F0]/60 px-3.5 py-2.5 text-base focus:border-[#13231D] focus:bg-white focus:outline-none sm:text-sm"
                   >
                     <option>10:00 AM</option>
                     <option>12:00 PM</option>

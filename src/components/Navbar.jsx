@@ -20,10 +20,10 @@ const NAV_LINKS = [
 
 function BrandLogo() {
   return (
-    <span className="flex items-center gap-3">
+    <span className="flex items-center gap-2.5 sm:gap-3">
       <svg
         viewBox="0 0 36 36"
-        className="h-9 w-9 shrink-0 text-white"
+        className="h-8 w-8 shrink-0 text-white sm:h-9 sm:w-9"
         fill="none"
         aria-hidden="true"
       >
@@ -41,10 +41,10 @@ function BrandLogo() {
         />
       </svg>
       <span className="text-left">
-        <span className="block text-[15px] leading-none font-bold tracking-[0.22em] text-white uppercase">
+        <span className="block text-[13px] leading-none font-bold tracking-[0.16em] text-white uppercase sm:text-[15px] sm:tracking-[0.22em]">
           LUXEHAVEN
         </span>
-        <span className="mt-1 block text-[8.5px] font-medium tracking-[0.24em] text-[#B4BEB8] uppercase">
+        <span className="mt-1 block text-[7.5px] font-medium tracking-[0.16em] text-[#B4BEB8] uppercase sm:text-[8.5px] sm:tracking-[0.24em]">
           HOMES • PORT HARCOURT
         </span>
       </span>
@@ -84,24 +84,27 @@ export default function Navbar({
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-        scrolled || isDetailView
-          ? 'border-b border-white/10 bg-[#0E1A17]/95 shadow-lg backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#0E1A17]/85 via-[#0E1A17]/40 to-transparent'
+        scrolled || isDetailView || mobileOpen
+          ? 'border-b border-white/10 bg-[#0E1A17]/96 shadow-lg backdrop-blur-md'
+          : 'bg-gradient-to-b from-[#0E1A17]/90 via-[#0E1A17]/45 to-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
         {/* Brand */}
         <button
           type="button"
-          onClick={() => onNavigateHome('#top')}
-          className="transition hover:opacity-90"
+          onClick={() => {
+            setMobileOpen(false)
+            onNavigateHome('#top')
+          }}
+          className="min-w-0 shrink-0 transition hover:opacity-90"
         >
           <BrandLogo />
         </button>
 
         {/* Center Nav Links */}
         <nav
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-7 xl:gap-8 lg:flex"
           aria-label="Main navigation"
         >
           {NAV_LINKS.map((link, idx) => (
@@ -120,8 +123,8 @@ export default function Navbar({
           ))}
         </nav>
 
-        {/* Right Controls matching Nexora */}
-        <div className="flex items-center gap-3">
+        {/* Right Controls */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href="#listings"
             onClick={() => handleNavClick('#listings')}
@@ -133,9 +136,12 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={onOpenSaved}
+            onClick={() => {
+              setMobileOpen(false)
+              onOpenSaved()
+            }}
             aria-label={`Open saved properties (${savedCount})`}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#D5DDD8] hover:bg-white/10 hover:text-white"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#D5DDD8] hover:bg-white/10 hover:text-white sm:h-9 sm:w-9"
           >
             <Heart
               className={`h-4 w-4 ${
@@ -143,7 +149,7 @@ export default function Navbar({
               }`}
             />
             {savedCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C7A977] px-1 text-[10px] font-bold text-[#0E1A17]">
+              <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C7A977] px-1 text-[10px] font-bold text-[#0E1A17] sm:-top-0.5 sm:-right-0.5">
                 {savedCount}
               </span>
             )}
@@ -162,7 +168,8 @@ export default function Navbar({
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white lg:hidden"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/8 text-white lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4.5 w-4.5" />
@@ -173,44 +180,50 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer + Backdrop */}
       {mobileOpen && (
-        <div className="animate-fade-in border-t border-white/10 bg-[#0E1A17] px-4 py-5 shadow-2xl lg:hidden">
-          <nav className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#D5DDD8] hover:bg-white/10 hover:text-white"
+        <>
+          <div
+            className="fixed inset-0 top-[64px] z-[-1] bg-black/50 backdrop-blur-xs lg:hidden"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="max-h-[calc(100svh-64px)] overflow-y-auto border-t border-white/10 bg-[#0E1A17] px-4 py-5 shadow-2xl animate-fade-in lg:hidden">
+            <nav className="flex flex-col gap-1">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#D5DDD8] hover:bg-white/10 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false)
+                  onOpenInspection(null)
+                }}
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#13231D]"
               >
-                {link.label}
+                Book Free Inspection
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                <MessageCircle className="h-4 w-4 text-[#C7A977]" />
+                WhatsApp {COMPANY.phone}
               </a>
-            ))}
-          </nav>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                onOpenInspection(null)
-              }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#13231D]"
-            >
-              Get in Touch / Book Inspection
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
-            >
-              <MessageCircle className="h-4 w-4 text-[#C7A977]" />
-              WhatsApp {COMPANY.phone}
-            </a>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   )
